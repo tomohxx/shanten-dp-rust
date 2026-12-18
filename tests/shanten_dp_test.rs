@@ -330,3 +330,23 @@ fn test_discards_and_waits() {
     assert_eq!(discards, 0b0010101_000000000_101011010_000000000);
     assert_eq!(waits, 0b0000101_000000000_111111111_000000000);
 }
+
+#[test]
+fn test_thirteen_orphans_discards() {
+    // 159m19p19s1234567z
+    let hand = [
+        1, 0, 0, 0, 1, 0, 0, 0, 1, // manzu
+        1, 0, 0, 0, 0, 0, 0, 0, 1, // pinzu
+        1, 0, 0, 0, 0, 0, 0, 0, 1, // souzu
+        1, 1, 1, 1, 1, 1, 1, // jihai
+    ];
+    let tile_limits = make_tile_limits(false);
+    let Data { shanten, discards, waits } =
+        calc_shanten2(&hand, &tile_limits, 4, Mode::THIRTEEN_ORPHANS, false, true)
+            .unwrap()
+            .unwrap();
+
+    assert_eq!(shanten, 0);
+    assert_eq!(discards, 0b0000000_000000000_000000000_000010000);
+    assert_eq!(waits, 0b1111111_100000001_100000001_100000001);
+}
