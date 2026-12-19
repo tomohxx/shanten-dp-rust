@@ -12,9 +12,7 @@ pub fn calc_shanten<T: Calculatable>(hand: &[u8; NUM_TIDS], tile_limits: &[u8; N
     let current = &mut table[0][0];
 
     for &tid in &SIMPLES {
-        let distance = -(hand[tid] as i8);
-
-        current.chmin(current.get_next_value(distance, tid));
+        current.chmin(current.get_next_value(-(hand[tid] as i8), tid));
     }
 
     for (n, tid) in NON_SIMPLES.iter().enumerate() {
